@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging, short — for an overwhelmed student, one day at a time.
+   IDEA: a photographer's contact sheet; each day is a strip of frames, ticked off in red chinagraph pencil.
+   PICTURE: the checklist itself, with film-strip day headers and a big progress count.
+   COLOUR and TYPE: photo-paper white, film black, purple pencil ticks; Archivo + Inter, marker for ticks.
+   LAYOUT: one column, days stacked, today highlighted, progress at top. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#101010);--card:light-dark(#ffffff,#1a1a1a);--ink:light-dark(#141414,#efefec);--mute:light-dark(#5d5d5a,#a3a3a0);--line:light-dark(#e2e2de,#2c2c2c);--film:light-dark(#141414,#000);--red:light-dark(#7c3aed,#b794ff);--rest:light-dark(#eef3ee,#18201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+h1{font:800 clamp(32px,6vw,46px)/1.05 Archivo,sans-serif;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 22px}
+.prog{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.big{font:800 clamp(36px,8vw,52px)/1 Archivo,sans-serif}
+.big small{font-size:.45em;color:var(--mute);font-weight:500}
+.bar{flex:1 1 200px;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:6px;transition:width .4s}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.day.today{outline:3px solid var(--red);outline-offset:-1px}
+.strip{background:var(--film);color:#fff;padding:10px 16px 10px;position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,transparent 0 8px,#fff3 8px 16px)}
+.strip::before{top:2px}.strip::after{bottom:2px}
+.strip h2{font:700 23px/1.2 Archivo,sans-serif;margin:0}
+.strip span{font-size:16px;color:#cfcfcf}
+.where{font:700 15px/1.2 Inter,sans-serif;color:var(--red);margin:0;padding:14px 16px 0}
+.sub{margin:0;padding:4px 4px 10px}
+.sub li{border-top:0}.sub label{padding:9px 12px;min-height:50px}.sub .box{width:30px;height:30px}
+.sub input:checked+.box::after{font-size:35px;inset:-11px 0 0 3px}
+.sub .t b{font-weight:500;font-size:18px}
+.sub .sh{font:700 15px/1.2 Inter,sans-serif;color:var(--red);padding:14px 12px 2px}
+.note{padding:10px 16px 0;color:var(--mute);font-size:17px;margin:0}
+ul{list-style:none;margin:0;padding:6px 0}
+li{border-top:1px solid var(--line)}li:first-child{border-top:0}
+label{display:flex;gap:16px;padding:14px 16px;cursor:pointer;min-height:52px;align-items:flex-start}
+input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:34px;height:34px;border:2.5px solid var(--mute);border-radius:6px;position:relative;margin-top:1px}
+input:focus-visible+.box{outline:3px solid var(--red);outline-offset:2px}
+input:checked+.box{border-color:var(--red)}
+input:checked+.box::after{content:"✓";position:absolute;inset:-12px 0 0 4px;font:40px/1 "Permanent Marker",cursive;color:var(--red)}
+.t b{font-weight:600;font-size:19px}
+.t small{display:block;color:var(--mute);font-size:16px;margin-top:2px}
+input:checked~.t b{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mute)}
+.restday{background:var(--rest);padding:18px;font-weight:500;font-size:19px}
+.done{font:26px "Permanent Marker",cursive;color:var(--red);padding:4px 16px 12px;display:none}
+.day.all .done{display:block}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:28px}
+.tips h3{font:700 21px Archivo,sans-serif;margin:0 0 8px}
+.tips p{margin:6px 0}
+button{font:500 17px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--mute);padding:10px 16px;border-radius:8px;cursor:pointer;min-height:44px;margin-top:20px}
+button:focus-visible{outline:3px solid var(--red)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Photography project checklist</h1>
+<p class="sub">One day at a time. Only look at today's box. Shoots are done at home with a lamp or window light.</p>
+<div class="prog"><div class="big" id="count">0<small> / 0 done</small></div><div class="bar"><i id="fill"></i></div></div>
+<div id="days"></div>
+
+<div class="tips">
+<h3>Man Ray quick facts</h3>
+<p>American artist (1890–1976), part of the Dada and Surrealist movements, working in Paris in the 1920s.</p>
+<p><b>Rayographs</b> are photos made without a camera. He placed objects straight onto light-sensitive paper and exposed it to light, so the objects left white shapes and shadows. He named them after himself.</p>
+<p><b>Link to scanography:</b> a scanner works in a similar way, with objects placed directly on the glass instead of shot through a lens.</p>
+<h3>Fill-in-the-blank templates</h3>
+<p><b>Best shot:</b> settings (aperture, shutter, ISO) · lighting (lamp, window?) · composition (angle, rule of thirds, background) · what I like · what I'd change.</p>
+<p><b>Evaluation (3–5 sentences):</b> what went well · what didn't · what I'd do differently.</p>
+<p><b>Stuck?</b> Set a 25-minute timer, start with the easiest item, and you can stop when it rings.</p>
+</div>
+<button id="reset" type="button">Untick everything</button>
+</div>
+
+<script>
+{
+const T=[
+    "#Start","National Gallery visit",
+    "#Still life","Still life: Best shots",
+    "#Scanography","Scanography: Man Ray's rayographs (research)","Scanography: Black and white shots responding to Man Ray","Scanography: Outcomes",
+    "#Found still life","Found still life: Planning and intentions","Found still life: Contact sheet","Found still life: Best shots","Found still life: Evaluation",
+    "#Sculpture still life","Sculpture: Artist research","Sculpture: Best shots",
+    "#Objects as portraits","Objects as portraits: Planning and intentions","Objects as portraits: Contact sheet","Objects as portraits: Best shots","Objects as portraits: Evaluation",
+    "#End","Overall evaluation (check with teacher if needed)"];
+const D=[
+ {id:"tue",date:"2026-12-01",name:"Tue 1 Dec",when:"Tonight · 20 min",g:[
+  ["At home",[
+   ["Make an empty heading slide for every section","Use the slide titles list at the bottom"]]]]},
+ {id:"wed",date:"2026-12-02",name:"Wed 2 Dec",when:"Teacher check",g:[
+  ["In class · 1.5 h",[
+   ["Show teacher the slides and your plan + confirm handing in Tue 8th","10 min"],
+   ["Scanography: Man Ray rayograph research slide","Research comes first. Facts at the bottom of this page (~40 min)"],
+   ["National Gallery slides: answer the questions","Ask the teacher if a question is confusing (~40 min)"]]],
+  ["At home · after downtime",[
+   ["Scanography: black and white shots slide","Your shots imitating Man Ray. Drag them in"],
+   ["Scanography: annotate the black and white shots","Why black and white? What did you take from Man Ray?"]]]]},
+ {id:"thu",date:"2026-12-03",name:"Thu 3 Dec",when:"Research day",g:[
+  ["In class · 1.5 h",[
+   ["Sculpture: artist research","Find an artist whose sculptures look like your shoot (~45 min)"],
+   ["Scanography: outcomes slide","Pick your best scans and lay them out (~30 min)"]]],
+  ["At home · after downtime",[
+   ["Found still life: planning and intentions","3 lines: what are you looking for?"],
+   ["Found still life: the shoot","15 min around the house, don't move anything"]]]]},
+ {id:"fri",date:"2026-12-04",name:"Fri 4 Dec",when:"Last class",g:[
+  ["In class · 1.5 h",[
+   ["Found still life: contact sheet","Drag the photos in"],
+   ["Found still life: annotate the contact sheet","Short notes: what works, what doesn't"],
+   ["Still life: 3 best shots analysed","Use the template below"]]],
+  ["At home",[
+   ["Objects as portraits: planning and intentions","Pick a person, choose 3–5 objects that say who they are"]]]]},
+ {id:"sat",date:"2026-12-05",name:"Sat 5 Dec",when:"Shoot day",g:[
+  ["At home",[
+   ["Objects as portraits: the shoot","Lamp or window light"],
+   ["Objects as portraits: contact sheet",""],
+   ["Objects as portraits: annotate the contact sheet",""]]]]},
+ {id:"sun",date:"2026-12-06",name:"Sun 6 Dec",when:"Lighter day",g:[
+  ["At home",[
+   ["Sculpture: 3 best shots analysed","Your artist research from Thursday helps here"]]]]},
+ {id:"mon",date:"2026-12-07",name:"Mon 7 Dec",when:"Best shots",g:[
+  ["At home · no class",[
+   ["Found still life: 3 best shots analysed",""],
+   ["Objects as portraits: 3 best shots analysed",""]]]]},
+ {id:"tue2",date:"2026-12-08",name:"Tue 8 Dec",when:"Finish line",g:[
+  ["At home · no class",[
+   ["Short evaluations: found still life, objects as portraits","3–5 sentences each"],
+   ["Overall evaluation, if your teacher needs one",""],
+   ["Hand it in",""]]]]}
+];
+const K="friend-checks-v2";
+let S={};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();const today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+const box=document.getElementById("days");
+box.innerHTML=D.map(d=>`<section class="day${d.date===today?" today":""}" id="d-${d.id}">
+ <div class="strip"><h2>${esc(d.name)}${d.date===today?" · today":""}</h2><span>${esc(d.when)}</span></div>
+ ${d.rest?`<div class="restday">${esc(d.rest)}</div>`:`${d.g.map((gr,gi)=>`<h3 class="where">${esc(gr[0])}</h3><ul>${gr[1].map((it,i)=>{const k=d.id+gi+"-"+i;return `<li><label><input type="checkbox" id="c-${k}" data-k="${k}"${S[k]?" checked":""}><span class="box"></span><span class="t"><b>${esc(it[0])}</b>${it[1]?`<small>${esc(it[1])}</small>`:""}</span></label></li>`}).join("")}</ul>`).join("")}<div class="done">Day done ✓</div>`}
+</section>`).join("")+`<section class="day" id="d-titles"><div class="strip"><h2>Slide titles to add</h2><span>Tick as you add each one</span></div><ul class="sub">${T.map((t,j)=>t[0]==="#"?`<li class="sh">${esc(t.slice(1))}</li>`:`<li><label><input type="checkbox" id="c-ti${j}" data-k="ti${j}"${S["ti"+j]?" checked":""}><span class="box"></span><span class="t"><b>${esc(t)}</b></span></label></li>`).join("")}</ul><div class="done">All titles added ✓</div></section>`;
+const all=[...box.querySelectorAll("input")];
+const upd=()=>{const n=all.filter(c=>c.checked).length;document.getElementById("count").innerHTML=n+"<small> / "+all.length+" done</small>";document.getElementById("fill").style.width=(n/all.length*100)+"%";
+ for(const s of box.querySelectorAll(".day")){const c=[...s.querySelectorAll("input")];s.classList.toggle("all",c.length>0&&c.every(x=>x.checked))}};
+box.addEventListener("change",e=>{const c=e.target;if(!c.dataset.k)return;S[c.dataset.k]=c.checked;save();upd()});
+const r=document.getElementById("reset");let armed=false;
+r.addEventListener("click",()=>{if(!armed){armed=true;r.textContent="Tap again to untick everything";setTimeout(()=>{armed=false;r.textContent="Untick everything"},3000);return}
+ S={};save();all.forEach(c=>c.checked=false);upd();armed=false;r.textContent="Untick everything"});
+upd();
+const t=document.querySelector(".day.today");if(t&&t.id!=="d-tue")t.scrollIntoView({block:"start"});
+}
+</script>
+</body>
+</html>
